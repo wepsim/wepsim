@@ -251,7 +251,7 @@
 		   "      <tr>" +
 		   "          <td align='center' colspan='3'>" +
                    "          <input type='range' class='form-range pt-1' min='0' max='5' id='cmcfg_range' " +
-                   "             onchange='ws.wepsim_cm_update_cfg(" + index + ", \"set_size\", parseInt(this.value)); var e = document.getElementById(\"rng_cmcfg\"); e.textContent = this.value;'>" +
+                   "                 onchange='ws.wepsim_cm_update_cfg(" + index + ", \"set_size\", parseInt(this.value)); var e = document.getElementById(\"rng_cmcfg\"); e.textContent = this.value;'>" +
                    "          <label for='cmcfg_range' class='form-label my-0 pt-2 pb-0'><span id='rng_cmcfg'>#</span> bits for set in cache &nbsp;(0: full-assoc., max:direct)</label>" +
 		   "          </td>" +
 		   "      </tr>" +
