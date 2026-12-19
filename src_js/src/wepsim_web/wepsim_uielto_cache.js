@@ -165,7 +165,7 @@ export function wepsim_show_cache_content(level, memory) {
         o1 += "<table class='table table-bordered table-striped table-hover table-sm w-auto pb-2'>" +
             "<thead>" +
             "<tr><th align='center' colspan=4>set: " + elto_set_bin + "</th></tr>" +
-            "<tr>" +
+            "<tr align='center'>" +
             "<th style='writing-mode: vertical-lr'>valid</th>" +
             "<th style='writing-mode: vertical-lr'>dirty</th>" +
             "<th style='writing-mode: vertical-lr'># access</th>" +
@@ -176,7 +176,7 @@ export function wepsim_show_cache_content(level, memory) {
         kt = Object.keys(memory.sets[elto_set].tags);
         for (const elto_tag of kt) {
             elto_tag_bin = parseInt(elto_tag).toString(2).padStart(get_var(memory.cfg.tag_size), '0') + '<sub>2</sub>';
-            o1 += "<tr>" +
+            o1 += "<tr align='center'>" +
                 "<td>" + memory.sets[elto_set].tags[elto_tag].valid + "</td>" +
                 "<td>" + memory.sets[elto_set].tags[elto_tag].dirty + "</td>" +
                 "<td>" + memory.sets[elto_set].tags[elto_tag].n_access + "</td>" +
