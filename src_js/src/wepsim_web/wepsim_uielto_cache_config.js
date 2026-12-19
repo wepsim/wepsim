@@ -142,7 +142,7 @@ export function wepsim_show_cm_level_cfg_bits(memory_cfg, index) {
 export function wepsim_show_cm_level_cfg_splitunify(memory_cfg, index) {
     var this_name_str = '';
     var options = [
-        { value: "unify", description: "Unified" },
+        { value: "unified", description: "Unified" },
         { value: "split_i", description: "Split (instruction)" },
         { value: "split_d", description: "Split (data)" }
     ];
@@ -203,15 +203,17 @@ export function wepsim_show_cm_level_cfg_placepol(memory_cfg, index) {
         "    <div class='col-xs-12 col-md-8'>" +
         "    <select class='form-select' " +
         "            id='replace_cpp_" + index + "_" + this_name_str + "' " +
-        "            onchange='ws.wepsim_cm_update_placement(" + index + ", this.value);'" +
+        "            onchange='ws.wepsim_cm_update_placement(" + index + ", this.value);" +
+        "                      if (this.value == \"sa\") ws.wepsim_cm_update_cfg(" + index + ", \"set_size\", parseInt(1));'" +
         "            aria-label='Cache placement policy'>" +
-        "      <option value='fa' selected>Fully associative</option>" +
+        "      <option value='' disabled selected>-- please select an option --</option>" +
+        "      <option value='fa'         >Fully associative</option>" +
         "      <option value='sa'         >Set-associative</option>" +
         "      <option value='dm'         >Direct-mapped</option>" +
         "    </select>" +
         "    " +
         "<div class='accordion-group'>" +
-        "    <div class='collapse show' id='cpp_fa'>" +
+        "    <div class='collapse show' id='cpp_fa_" + index + "'>" +
         "      <table class='table table-hover table-sm table-bordered m-0'>" +
         "      <tbody>" +
         "      <tr>" +
@@ -221,7 +223,7 @@ export function wepsim_show_cm_level_cfg_placepol(memory_cfg, index) {
         "      </tbody>" +
         "      </table>" +
         "    </div>" +
-        "    <div class='collapse' id='cpp_sa'>" +
+        "    <div class='collapse' id='cpp_sa_" + index + "'>" +
         "      <table class='table table-hover table-sm table-bordered m-0'>" +
         "      <tbody>" +
         "      <tr>" +
@@ -235,10 +237,10 @@ export function wepsim_show_cm_level_cfg_placepol(memory_cfg, index) {
         "          <input type='range' class='form-range pt-3 w-100' min='0' max='5' id='cmcfg_range' " +
         "                 onchange='ws.wepsim_cm_update_cfg(" + index + ", \"set_size\", parseInt(this.value)); var e = document.getElementById(\"rng_cmcfg\"); e.textContent = this.value;'>" +
         "          <br>" +
-        "          <label for='cmcfg_range' class='form-label my-0 pt-1 pb-0'><span class='fw-bold text-primary' id='rng_cmcfg'>#</span> bits for set in cache <br>(0: full-assoc., max:direct)</label>" +
+        "          <label for='cmcfg_range' class='form-label my-0 pt-1 pb-0'><span class='fw-bold text-primary' id='rng_cmcfg'>1</span> bits for set in cache <br>(0: full-assoc., max:direct)</label>" +
         "      </div>" +
         "    </div>" +
-        "    <div class='collapse' id='cpp_dm'>" +
+        "    <div class='collapse' id='cpp_dm_" + index + "'>" +
         "      <table class='table table-hover table-sm table-bordered m-0'>" +
         "      <tbody>" +
         "      <tr>" +
@@ -414,27 +416,27 @@ export function wepsim_cm_update_cfg(index, field, value) {
     simhw_internalState_reset('CM', curr_cm);
 }
 export function wepsim_cm_update_placement(index, value) {
-    $("#cpp_fa").hide();
-    $("#cpp_sa").hide();
-    $("#cpp_dm").hide();
+    $("#cpp_fa_" + index).hide();
+    $("#cpp_sa_" + index).hide();
+    $("#cpp_dm_" + index).hide();
     // Fully associative
     if ('fa' == value) {
         wepsim_cm_update_cfg(index, "set_size", 0);
-        $("#cpp_fa").show();
+        $("#cpp_fa_" + index).show();
     }
     // Set-associative
     else if ('sa' == value) {
         var curr_cfg = simhw_internalState('CM_cfg');
         var curr_sz = (typeof curr_cfg !== "undefined") && ((curr_cfg === null || curr_cfg === void 0 ? void 0 : curr_cfg[index]) !== undefined) ? parseInt(get_var(curr_cfg[index].cfg.set_size)) : 0;
         wepsim_cm_update_cfg(index, "set_size", curr_sz);
-        $("#cpp_sa").show();
+        $("#cpp_sa_" + index).show();
     }
     // Direct-mapped
     else if ('dm' == value) {
         var curr_cfg = simhw_internalState('CM_cfg');
         var curr_sz = (typeof curr_cfg !== "undefined") && ((curr_cfg === null || curr_cfg === void 0 ? void 0 : curr_cfg[index]) !== undefined) ? parseInt(get_var(curr_cfg[index].cfg.via_size)) : 0;
         wepsim_cm_update_cfg(index, "set_size", curr_sz);
-        $("#cpp_dm").show();
+        $("#cpp_dm_" + index).show();
     }
 }
 /*
