@@ -395,7 +395,7 @@
               }
 
               // update cm_cfg and cm
-              curr_cfg[cache_id] = cache_memory_init(cache_id, 12, 5, 6, "fifo", "unified", 1, -1) ;
+              curr_cfg[cache_id] = cache_memory_init(cache_id, 5, 4, 0, "fifo", "unified", 1, -1) ;
 	       curr_cm[cache_id] = cache_memory_init_eltofromcfg(curr_cfg[cache_id].cfg) ;
               cache_memory_init_eltonextcache(curr_cm, curr_cfg[cache_id], curr_cm[cache_id]) ;
 
@@ -451,10 +451,16 @@
               if (0 == curr_cfg.length) {
                   return ;
               }
-              if ( (('via_size' == field) || ('set_size' == field)) &&
-                   (get_var(curr_cfg[index].cfg.set_size) > get_var(curr_cfg[index].cfg.via_size)) ) {
-                    return ;
-              }
+/* TO-DEBUG
+              if ( ('via_size' == field) || ('set_size' == field) )
+	      {
+	         var curr_vz = get_var(curr_cfg[index].cfg.via_size) ;
+	         var curr_sz = get_var(curr_cfg[index].cfg.set_size) ;
+	         if (curr_sz > curr_vz) {
+                     return ;
+		 }
+	      }
+*/
               if ('via_size' == field) {
                   document.getElementById("cmcfg_range").max = value ;
               }
@@ -497,24 +503,20 @@
               }
 
 	      // Set-associative
-              if ('sa' == value)
+         else if ('sa' == value)
               {
                   var curr_cfg = simhw_internalState('CM_cfg') ;
-                  var curr_sz  = parseInt(get_var(curr_cfg[index].cfg.via_size)) ;
+                  var curr_sz = (typeof curr_cfg !== "undefined") && (curr_cfg?.[index] !== undefined) ? parseInt(get_var(curr_cfg[index].cfg.set_size)) : 0;
+
                   wepsim_cm_update_cfg(index, "set_size", curr_sz) ;
                   $("#cpp_sa").show();
               }
 
 	      // Direct-mapped
-              if ('dm' == value)
+	 else if ('dm' == value)
               {
                   var curr_cfg = simhw_internalState('CM_cfg') ;
-                  var curr_sz  = 0 ;
-                  if ( (typeof curr_cfg != "undefined") &&
-                       (typeof curr_cfg[index] != "undefined") )
-                  {
-                      curr_sz  = parseInt(get_var(curr_cfg[index].cfg.via_size)) ;
-                  }
+                  var curr_sz = (typeof curr_cfg !== "undefined") && (curr_cfg?.[index] !== undefined) ? parseInt(get_var(curr_cfg[index].cfg.via_size)) : 0;
 
                   wepsim_cm_update_cfg(index, "set_size", curr_sz) ;
                   $("#cpp_dm").show();
