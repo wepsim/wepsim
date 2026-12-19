@@ -211,7 +211,13 @@
 	         o1 += "<table class='table table-bordered table-striped table-hover table-sm w-auto pb-2'>" +
                        "<thead>" +
 	               "<tr><th align='center' colspan=4>set: " + elto_set_bin + "</th></tr>" +
-	               "<tr><th>tag</th><th>valid</th><th>dirty</th><th># access</th></tr>" +
+	               "<tr>" +
+		       "<th style='writing-mode: vertical-lr'>valid</th>" +
+		       "<th style='writing-mode: vertical-lr'>dirty</th>" +
+		       "<th style='writing-mode: vertical-lr'># access</th>" +
+		       "<th>tag</th>"  +
+		       "<th>data</th>" +
+		       "</tr>" +
                        "</thead><tbody>" ;
 
 		 kt = Object.keys(memory.sets[elto_set].tags) ;
@@ -220,10 +226,11 @@
                       elto_tag_bin = parseInt(elto_tag).toString(2).padStart(get_var(memory.cfg.tag_size), '0') + '<sub>2</sub>';
 
 	              o1 += "<tr>" +
-		 	    "<td>" + elto_tag_bin + "</td>" +
 			    "<td>" + memory.sets[elto_set].tags[elto_tag].valid    + "</td>" +
 			    "<td>" + memory.sets[elto_set].tags[elto_tag].dirty    + "</td>" +
 			    "<td>" + memory.sets[elto_set].tags[elto_tag].n_access + "</td>" +
+		 	    "<td>" + elto_tag_bin + "</td>" +
+		 	    "<td>...</td>" +
 			    "</tr>" ;
 	         }
 	         o1 += "</tbody></table>" ;
@@ -231,8 +238,20 @@
 
 	    // if empty then said "Empty"
             if ("" == o1)
-                 o1 = "&lt;Empty&gt;, please try to refresh to update the content of the cache." ;
+                 o1 = "&lt;Empty&gt;, please try to refresh<br>to update the content of the cache." ;
             else o1 = "<div class='table-responsive'>" + o1 + "</div>" ;
+
+	    // add 'Refresh' button
+            o1 = "<div  class='container mb-2'>" +
+		 "<div  class='row'>" +
+		 "<div  class='col ms-auto'>" +
+		 "<span class='btn btn-sm btn-info text-white py-0 float-end' " +
+		 "      onclick='ws.wepsim_show_cache_memory_i(" + get_var(memory.cfg.level) + ");'" +
+		 ">Refresh</span>" +
+		 "</div>" +
+		 "</div>" +
+		 "</div>" +
+		 o1 ;
 
 	    // return content
             return o1 ;
@@ -306,11 +325,6 @@
 	            "<div class='card-header'>" +  // <header row>
                     "<div class='row'>" +
 		    "<span class='col-auto h5 m-0'>Cache-" + (i+1) + "</span>" +
-		    "<div  class='col'>" +
-		    "<span class='btn btn-sm btn-info text-white py-0' " +
-		    "      onclick='ws.wepsim_show_cache_memory_i(" + (i+1) + ");'" +
-		    ">Refresh</span>" +
-		    "</div>" +
 		    "</div>" +
 		    "</div>" +                     // </header row>
                     "" +

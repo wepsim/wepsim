@@ -203,7 +203,7 @@ export function wepsim_show_cm_level_cfg_placepol(memory_cfg, index) {
         "      <tr>" +
         "          <td align='center' colspan='3'>" +
         "          <input type='range' class='form-range pt-1' min='0' max='5' id='cmcfg_range' " +
-        "             onchange='ws.wepsim_cm_update_cfg(" + index + ", \"set_size\", parseInt(this.value)); var e = document.getElementById(\"rng_cmcfg\"); e.textContent = this.value;'>" +
+        "                 onchange='ws.wepsim_cm_update_cfg(" + index + ", \"set_size\", parseInt(this.value)); var e = document.getElementById(\"rng_cmcfg\"); e.textContent = this.value;'>" +
         "          <label for='cmcfg_range' class='form-label my-0 pt-2 pb-0'><span id='rng_cmcfg'>#</span> bits for set in cache &nbsp;(0: full-assoc., max:direct)</label>" +
         "          </td>" +
         "      </tr>" +
@@ -327,7 +327,7 @@ export function wepsim_cm_add_cachelevel(div_hash, cache_id) {
         return;
     }
     // update cm_cfg and cm
-    curr_cfg[cache_id] = cache_memory_init(cache_id, 12, 5, 6, "fifo", "unified", 1, -1);
+    curr_cfg[cache_id] = cache_memory_init(cache_id, 5, 4, 0, "fifo", "unified", 1, -1);
     curr_cm[cache_id] = cache_memory_init_eltofromcfg(curr_cfg[cache_id].cfg);
     cache_memory_init_eltonextcache(curr_cm, curr_cfg[cache_id], curr_cm[cache_id]);
     simhw_internalState_reset('CM_cfg', curr_cfg);
@@ -369,10 +369,16 @@ export function wepsim_cm_update_cfg(index, field, value) {
     if (0 == curr_cfg.length) {
         return;
     }
-    if ((('via_size' == field) || ('set_size' == field)) &&
-        (get_var(curr_cfg[index].cfg.set_size) > get_var(curr_cfg[index].cfg.via_size))) {
-        return;
-    }
+    /* TO-DEBUG
+                  if ( ('via_size' == field) || ('set_size' == field) )
+              {
+                 var curr_vz = get_var(curr_cfg[index].cfg.via_size) ;
+                 var curr_sz = get_var(curr_cfg[index].cfg.set_size) ;
+                 if (curr_sz > curr_vz) {
+                         return ;
+             }
+              }
+    */
     if ('via_size' == field) {
         document.getElementById("cmcfg_range").max = value;
     }
@@ -404,20 +410,16 @@ export function wepsim_cm_update_placement(index, value) {
         $("#cpp_fa").show();
     }
     // Set-associative
-    if ('sa' == value) {
+    else if ('sa' == value) {
         var curr_cfg = simhw_internalState('CM_cfg');
-        var curr_sz = parseInt(get_var(curr_cfg[index].cfg.via_size));
+        var curr_sz = (typeof curr_cfg !== "undefined") && ((curr_cfg === null || curr_cfg === void 0 ? void 0 : curr_cfg[index]) !== undefined) ? parseInt(get_var(curr_cfg[index].cfg.set_size)) : 0;
         wepsim_cm_update_cfg(index, "set_size", curr_sz);
         $("#cpp_sa").show();
     }
     // Direct-mapped
-    if ('dm' == value) {
+    else if ('dm' == value) {
         var curr_cfg = simhw_internalState('CM_cfg');
-        var curr_sz = 0;
-        if ((typeof curr_cfg != "undefined") &&
-            (typeof curr_cfg[index] != "undefined")) {
-            curr_sz = parseInt(get_var(curr_cfg[index].cfg.via_size));
-        }
+        var curr_sz = (typeof curr_cfg !== "undefined") && ((curr_cfg === null || curr_cfg === void 0 ? void 0 : curr_cfg[index]) !== undefined) ? parseInt(get_var(curr_cfg[index].cfg.via_size)) : 0;
         wepsim_cm_update_cfg(index, "set_size", curr_sz);
         $("#cpp_dm").show();
     }
