@@ -68,7 +68,9 @@ echo "checking sim_hw..."
             ./src/sim_hw/hw_items/mem_rv.js
 
      eslint ./src/sim_hw/hw_items/cpu_rv.js \
-            ./src/sim_hw/hw_items/mem_rv.js
+            ./src/sim_hw/hw_items/cpu_rvpipe.js \
+            ./src/sim_hw/hw_items/mem_rv.js \
+            ./src/sim_hw/hw_items/mem_rvpipe.js
 
      eslint ./src/sim_hw/hw_items/cpu_poc.js \
             ./src/sim_hw/hw_items/cu_poc.js \
@@ -100,7 +102,7 @@ echo "checking wepsim_core..."
             ./src/wepsim_core/wepsim_tutorial_simpleusage.js \
             ./src/wepsim_core/wepsim_tutorial_welcome.js \
             ./src/wepsim_core/wepsim_notify.js \
-      #     ./src/wepsim_core/wepsim_example.js \
+            ./src/wepsim_core/wepsim_example.js \
             ./src/wepsim_core/wepsim_checkpoint.js \
             ./src/wepsim_core/wepsim_signal.js \
             ./src/wepsim_core/wepsim_url.js \

@@ -1810,13 +1810,14 @@ export function cpu_rv_register ( sim_p )
 
 						   sim_p.internal_states.alu_flags.flag_n = (result  < 0.0) ? 1 : 0 ;
 						   sim_p.internal_states.alu_flags.flag_z = (result == 0.0) ? 1 : 0 ;
-					     //    sim_p.internal_states.alu_flags.flag_c = 0 ;
-                                             //
-					     //    sim_p.internal_states.alu_flags.flag_v = 0 ;
-					     //    if ( (result < 0) && (a >= 0) && (b >= 0) )
-					     //          sim_p.internal_states.alu_flags.flag_v = 1 ;
-					     //    if ( (result >= 0) && (a <  0) && (b <  0) )
-					     //          sim_p.internal_states.alu_flags.flag_v = 1 ;
+
+					      //   sim_p.internal_states.alu_flags.flag_c = 0 ;
+                                              //
+					      //   sim_p.internal_states.alu_flags.flag_v = 0 ;
+					      //   if ( (result < 0) && (a >= 0) && (b >= 0) )
+					      //         sim_p.internal_states.alu_flags.flag_v = 1 ;
+					      //   if ( (result >= 0) && (a <  0) && (b <  0) )
+					      //         sim_p.internal_states.alu_flags.flag_v = 1 ;
                                                 },
                                         verbal: function (s_expr)
                                                 {
@@ -2251,8 +2252,6 @@ export function cpu_rv_register ( sim_p )
 										    sim_p.ctrl_states.ir,
 										    get_value(sim_p.states['REG_IR'])) ;
 							var bits = [];
-							var startbit;
-							var stopbit;
 							for (var i=0; i < oi.oinstruction.fields.length; i++)
                                                         {
 							     if (oi.oinstruction.fields[i].type == "inm" ||

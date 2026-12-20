@@ -21,13 +21,13 @@
 
         import { get_var,
                  vue_observable_ifnotjetdone,
-                 vue_applyBinding }     from "../sim_core/sim_core_values.js";
+                 vue_applyBinding }            from "../sim_core/sim_core_values.js";
 
         import { ws_uielto,
-                 register_uielto }      from "./wepsim_uielto.js";
+                 register_uielto }             from "./wepsim_uielto.js";
 
         import { simhw_active,
-                 simhw_internalState }  from "../sim_hw/sim_hw_index.js";
+                 simhw_internalState }         from "../sim_hw/sim_hw_index.js";
 
 
         /*
@@ -193,46 +193,191 @@
             return o1 ;
         }
 
+            export function wepsim_show_cache_content_directmapping ( memory )
+            {
+                var o1 = "" ;
+
+	        // row(s)
+                var ks = null ;
+	        var kt = null ;
+                var elto_set_bin = '' ;
+                var elto_tag_bin = '' ;
+
+                ks = Object.keys(memory.sets) ;
+    	        for (const elto_set of ks)
+    	        {
+    		     kt = Object.keys(memory.sets[elto_set].tags) ;
+    	             for (const elto_tag of kt)
+    		     {
+                          elto_set_bin = parseInt(elto_set).toString(2).padStart(get_var(memory.cfg.set_size), '0') + '<sub>2</sub>';
+                          elto_tag_bin = parseInt(elto_tag).toString(2).padStart(get_var(memory.cfg.tag_size), '0') + '<sub>2</sub>';
+    
+    	                  o1 += "<tr align='center'>" +
+    		    	        "<td>" + elto_set_bin + "</td>" +
+    			        "<td>" + memory.sets[elto_set].tags[elto_tag].valid    + "</td>" +
+    			        "<td>" + memory.sets[elto_set].tags[elto_tag].dirty    + "</td>" +
+    			        "<td>" + memory.sets[elto_set].tags[elto_tag].n_access + "</td>" +
+    		 	        "<td>" + elto_tag_bin + "</td>" +
+    		 	        "<td>...</td>" +
+    			        "</tr>" ;
+    	             }
+
+    	        }
+
+	        // table (if any row)
+    	        if (o1 != "")
+    	        {
+    	            o1 = "<table class='table table-bordered table-striped table-hover table-sm w-auto pb-2'>" +
+                         "<thead>" +
+    	                 "<tr align='center'>" +
+    		         "<th style=''>Index</th>" +
+    		         "<th style='writing-mode: vertical-lr'>Valid</th>" +
+    		         "<th style='writing-mode: vertical-lr'>Dirty</th>" +
+    		         "<th style='writing-mode: vertical-lr'># access</th>" +
+    		         "<th>Tag</th>"  +
+    		         "<th>data</th>" +
+    		         "</tr>" +
+                         "</thead><tbody>" +
+			 o1 +
+    	                 "</tbody></table>" ;
+    	        }
+
+	        // return content
+                return o1 ;
+            }
+
+            export function wepsim_show_cache_content_fullassociative ( memory )
+            {
+                var o1 = "" ;
+
+	        // row(s)
+                var ks = null ;
+	        var kt = null ;
+		var nrows = 0 ;
+                var elto_tag_bin = '' ;
+
+                ks = Object.keys(memory.sets) ;
+    	        for (const elto_set of ks)
+    	        {
+    		     kt = Object.keys(memory.sets[elto_set].tags) ;
+    	             for (const elto_tag of kt)
+    		     {
+                          elto_tag_bin = parseInt(elto_tag).toString(2).padStart(get_var(memory.cfg.tag_size), '0') + '<sub>2</sub>';
+    
+		          if (nrows != 0)
+    	                  o1 += "<tr align='center'>" ;
+    	                  o1 += "<td>" + memory.sets[elto_set].tags[elto_tag].valid    + "</td>" +
+    			        "<td>" + memory.sets[elto_set].tags[elto_tag].dirty    + "</td>" +
+    			        "<td>" + memory.sets[elto_set].tags[elto_tag].n_access + "</td>" +
+    		 	        "<td>" + elto_tag_bin + "</td>" +
+    		 	        "<td>...</td>" +
+    			        "</tr>" ;
+
+		          nrows = nrows + 1 ;
+    	             }
+
+    	        }
+
+	        // table (if any row)
+    	        if (o1 != "")
+    	        {
+    	            o1 = "<table class='table table-bordered table-striped table-hover table-sm w-auto pb-2'>" +
+                         "<thead>" +
+    	                 "<tr align='center'>" +
+    		         "<th style=''>Set</th>" +
+    		         "<th style='writing-mode: vertical-lr'>Valid</th>" +
+    		         "<th style='writing-mode: vertical-lr'>Dirty</th>" +
+    		         "<th style='writing-mode: vertical-lr'># access</th>" +
+    		         "<th>Tag</th>"  +
+    		         "<th>data</th>" +
+    		         "</tr>" +
+                         "</thead><tbody>" +
+    	                   "<tr align='center'>" +
+    		    	   "<td rowspan='" + nrows + "'>0<sub>2</sub></td>" +
+			 o1 +
+    	                 "</tbody></table>" ;
+    	        }
+
+	        // return content
+                return o1 ;
+            }
+
+            export function wepsim_show_cache_content_setassociative ( memory )
+            {
+                var o1 = "" ;
+                var elto_set_bin = '' ;
+                var elto_tag_bin = '' ;
+
+                // sets/tags
+                var ks = null ;
+                var kt = null ;
+ 
+                ks = Object.keys(memory.sets) ;
+                for (const elto_set of ks)
+                {
+                    elto_set_bin = parseInt(elto_set).toString(2).padStart(get_var(memory.cfg.set_size), '0') + '<sub>2</sub>';
+ 
+                    o1 += "<table class='table table-bordered table-striped table-hover table-sm w-auto pb-2'>" +
+                          "<thead>" +
+                          "<tr><th align='center' colspan=5>set: " + elto_set_bin + "</th></tr>" +
+                          "<tr align='center'>" +
+                          "<th style='writing-mode: vertical-lr'>Valid</th>" +
+                          "<th style='writing-mode: vertical-lr'>Dirty</th>" +
+                          "<th style='writing-mode: vertical-lr'># access</th>" +
+                          "<th>Tag</th>"  +
+                          "<th>data</th>" +
+                          "</tr>" +
+                          "</thead><tbody>" ;
+ 
+                    kt = Object.keys(memory.sets[elto_set].tags) ;
+                    for (const elto_tag of kt)
+                    {
+                         elto_tag_bin = parseInt(elto_tag).toString(2).padStart(get_var(memory.cfg.tag_size), '0') + '<sub>2</sub>';
+ 
+                         o1 += "<tr align='center'>" +
+                               "<td>" + memory.sets[elto_set].tags[elto_tag].valid    + "</td>" +
+                               "<td>" + memory.sets[elto_set].tags[elto_tag].dirty    + "</td>" +
+                               "<td>" + memory.sets[elto_set].tags[elto_tag].n_access + "</td>" +
+                               "<td>" + elto_tag_bin + "</td>" +
+                               "<td>...</td>" +
+                               "</tr>" ;
+                    }
+
+                    o1 += "</tbody></table>" ;
+                }
+
+	        // return content
+                return o1 ;
+            }
+
         export function wepsim_show_cache_content ( level, memory )
         {
             var o1 = "" ;
-            var elto_set_bin = '' ;
-            var elto_tag_bin = '' ;
 
-	    // sets/tags
-            var ks = null ;
-	    var kt = null ;
+	    // content by cache type
+            var s_sz = get_var(memory.cfg.set_size) ;
+            var v_sz = get_var(memory.cfg.via_size) ;
 
-            ks = Object.keys(memory.sets) ;
-	    for (const elto_set of ks)
-	    {
-                 elto_set_bin = parseInt(elto_set).toString(2).padStart(get_var(memory.cfg.set_size), '0') + '<sub>2</sub>';
-
-	         o1 += "<table class='table table-bordered table-striped table-hover table-sm w-auto pb-2'>" +
-                       "<thead>" +
-	               "<tr><th align='center' colspan=4>set: " + elto_set_bin + "</th></tr>" +
-	               "<tr><th>tag</th><th>valid</th><th>dirty</th><th># access</th></tr>" +
-                       "</thead><tbody>" ;
-
-		 kt = Object.keys(memory.sets[elto_set].tags) ;
-	         for (const elto_tag of kt)
-		 {
-                      elto_tag_bin = parseInt(elto_tag).toString(2).padStart(get_var(memory.cfg.tag_size), '0') + '<sub>2</sub>';
-
-	              o1 += "<tr>" +
-		 	    "<td>" + elto_tag_bin + "</td>" +
-			    "<td>" + memory.sets[elto_set].tags[elto_tag].valid    + "</td>" +
-			    "<td>" + memory.sets[elto_set].tags[elto_tag].dirty    + "</td>" +
-			    "<td>" + memory.sets[elto_set].tags[elto_tag].n_access + "</td>" +
-			    "</tr>" ;
-	         }
-	         o1 += "</tbody></table>" ;
-	    }
+	    if (s_sz == v_sz) o1 = wepsim_show_cache_content_directmapping  (memory) ;
+       else if (s_sz == 0)    o1 = wepsim_show_cache_content_fullassociative(memory) ;
+       else                   o1 = wepsim_show_cache_content_setassociative (memory) ;
 
 	    // if empty then said "Empty"
             if ("" == o1)
-                 o1 = "&lt;Empty&gt;, please try to refresh to update the content of the cache." ;
+                 o1 = "&lt;Empty&gt;, please try to refresh<br>to update the content of the cache." ;
             else o1 = "<div class='table-responsive'>" + o1 + "</div>" ;
+
+	    // add 'Refresh' button
+            o1 = "<div  class='container mb-2'>" +
+		 "<div  class='row'>" +
+		 "<div  class='col ms-auto'>" +
+		 "<span class='btn btn-sm btn-info text-white py-0 float-end' " +
+		 "      onclick='ws.wepsim_show_cache_memory_i(" + level + ");'" +
+		 ">Refresh</span>" +
+		 "</div>" +
+		 "</div>" +
+		 "</div>" +
+		 o1 ;
 
 	    // return content
             return o1 ;
@@ -306,11 +451,6 @@
 	            "<div class='card-header'>" +  // <header row>
                     "<div class='row'>" +
 		    "<span class='col-auto h5 m-0'>Cache-" + (i+1) + "</span>" +
-		    "<div  class='col'>" +
-		    "<span class='btn btn-sm btn-info text-white py-0' " +
-		    "      onclick='ws.wepsim_show_cache_memory_i(" + (i+1) + ");'" +
-		    ">Refresh</span>" +
-		    "</div>" +
 		    "</div>" +
 		    "</div>" +                     // </header row>
                     "" +

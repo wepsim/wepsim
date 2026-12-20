@@ -1,6 +1,13 @@
 
 # Changelog
 
+## 2.5.0 -> 2.6.0:
+* Main improvements:
+  * New rvpipe processor: RISC-V with 5-stage pipeline (beta)
+  * Several bugfixes on cache-memory (beta)
+* Main external dependencies updated:
+  * Update bootstrap 5.3.8 -> 5.3.9
+
 ## 2.5.0 -> 2.5.2:
 * Main improvements:
   * Minor improvements on load/save dialogs
@@ -10,7 +17,7 @@
 * Main improvements:
   * Migration to ES modules
   * Migration to webpack
-  * Minor bugfixes
+  * Several minor bugfixes
 * Main external dependencies updated:
   * Bump codemirror from 5.65.21 up to 6.0.2
 

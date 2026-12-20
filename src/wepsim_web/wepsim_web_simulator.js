@@ -72,6 +72,7 @@
              sim_cm_get_asmcfg }                   from "./wepsim_web_editor.js";
     import { wepsim_init_states,
              wepsim_init_rf,
+	     wepsim_init_pipeline,
              wepsim_show_rf_names }                from "./wepsim_uielto_registers.js";
     import { wepsim_show_main_memory }             from "./wepsim_uielto_mem.js";
     import { wepsim_show_asmdbg_pc,
@@ -197,6 +198,7 @@
 			  'beta_ep2':      '.wsx_ep2',
 			  'beta_poc':      '.wsx_poc',
 			  'beta_rv':       '.wsx_rv',
+			  'beta_rvpipe':   '.wsx_rvpipe',
 			  'beta_cache':    '.wsx_cache',
 			  'beta_history':  '.wsx_history'
 		       } ;
@@ -373,6 +375,7 @@
 						  init: function() {
 							     wepsim_init_states() ;
 							     wepsim_init_rf() ;
+							     wepsim_init_pipeline() ;
 							},
 						 reset: function() {
 							     // wepsim_show_rf_names() ;

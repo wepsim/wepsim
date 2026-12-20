@@ -19,10 +19,10 @@
  */
 
 
-    import { ws_info }                        from "../sim_core/sim_adt_core.js";
+    import { ws_info }                              from "../sim_core/sim_adt_core.js";
     import { i18n_get_selectcfg,
-             i18n_get_TagFor }                from "../wepsim_i18n/i18n.js";
-    import { get_cfg }                        from "../sim_core/sim_cfg.js";
+             i18n_get_TagFor }                      from "../wepsim_i18n/i18n.js";
+    import { get_cfg }                              from "../sim_core/sim_cfg.js";
     import { wepsim_config_button_pretoggle,
              wepsim_show_breakpoint_icon_list,
              wepsim_show_breakpoint_icon_template,
@@ -30,10 +30,10 @@
              wepsim_config_button_html_2options,
              wepsim_config_button_html_color,
              wepsim_config_button_pretoggle_val2,
-             wepsim_config_color_initial }    from "./wepsim_web_ui_config.js";
+             wepsim_config_color_initial }          from "./wepsim_web_ui_config.js";
     import { wepsim_restore_darkmode,
-             wepsim_uicfg_apply }             from "./wepsim_web_simulator.js";
-    import { wepsim_popover_init }            from "./wepsim_web_ui_popover.js";
+             wepsim_uicfg_apply }                   from "./wepsim_web_simulator.js";
+    import { wepsim_popover_init }                  from "./wepsim_web_ui_popover.js";
 
 
     ws_info.config_ui = [] ;
@@ -713,18 +713,18 @@
                    });
 
     ws_info.config_ui.push({
-                      id:          "radio14d",
+                      id:          "radio14h",
                       type:        "Extra Features",
                       u_class:     "",
                       code_cfg:    "<div class='btn-group btn-group-toggle d-flex' data-bs-toggle='buttons' >" +
-				   "		<input type='radio' name='options' id='radio14d-true'  aria-label='rv-cpu: true'  autocomplete='off' class='btn-check'>" +
-				   "	    <label id='label14-beta_rv-false' for='radio14d-true' " +
+				   "		<input type='radio' name='options' id='radio14h-true'  aria-label='rv-cpu: true'  autocomplete='off' class='btn-check'>" +
+				   "	    <label id='label14-beta_rv-false' for='radio14h-true' " +
 				   "		  class='btn btn-sm w-50 btn-outline-secondary p-1 fw-bold' " +
                                    "              aria-label='User Interface set of features for WepSIM: true' " +
 				   "		  onclick=\"ws.wepsim_config_button_toggle2('beta_rv',false,'14');\">Off" +
 				   "	    </label>" +
-				   "		<input type='radio' name='options' id='radio14d-false' aria-label='rv-cpu: false' autocomplete='off' class='btn-check'>" +
-				   "	    <label id='label14-beta_rv-true' for='radio14d-false' " +
+				   "		<input type='radio' name='options' id='radio14h-false' aria-label='rv-cpu: false' autocomplete='off' class='btn-check'>" +
+				   "	    <label id='label14-beta_rv-true' for='radio14h-false' " +
 				   "		  class='btn btn-sm w-50 btn-outline-secondary p-1 fw-bold' " +
                                    "              aria-label='User Interface set of features for WepSIM: false' " +
 				   "		  onclick=\"ws.wepsim_config_button_toggle2('beta_rv',true,'14');\">On" +
@@ -737,18 +737,42 @@
                    });
 
     ws_info.config_ui.push({
-                      id:          "radio14h",
+                      id:          "radio14i",
                       type:        "Extra Features",
                       u_class:     "",
                       code_cfg:    "<div class='btn-group btn-group-toggle d-flex' data-bs-toggle='buttons' >" +
-				   "		<input type='radio' name='options' id='radio14h-true'  aria-label='more-cfg-options: true'  autocomplete='off' class='btn-check'>" +
-				   "	    <label id='label14-extra_morecfg-false' for='radio14h-true' " +
+				   "		<input type='radio' name='options' id='radio14i-true'  aria-label='rvpipe-cpu: true'  autocomplete='off' class='btn-check'>" +
+				   "	    <label id='label14-beta_rvpipe-false' for='radio14i-true' " +
+				   "		  class='btn btn-sm w-50 btn-outline-secondary p-1 fw-bold' " +
+                                   "              aria-label='User Interface set of features for WepSIM: true' " +
+				   "		  onclick=\"ws.wepsim_config_button_toggle2('beta_rvpipe',false,'14');\">Off" +
+				   "	    </label>" +
+				   "		<input type='radio' name='options' id='radio14i-false' aria-label='rvpipe-cpu: false' autocomplete='off' class='btn-check'>" +
+				   "	    <label id='label14-beta_rvpipe-true' for='radio14i-false' " +
+				   "		  class='btn btn-sm w-50 btn-outline-secondary p-1 fw-bold' " +
+                                   "              aria-label='User Interface set of features for WepSIM: false' " +
+				   "		  onclick=\"ws.wepsim_config_button_toggle2('beta_rvpipe',true,'14');\">On" +
+				   "	    </label>" +
+				   "	</div>",
+		      code_init:   function() {
+                                       wepsim_config_button_pretoggle_val2('ws_skin_user', 'beta_rvpipe', '14') ;
+		                   },
+                      description: "<span data-langkey='RVpipe CPU'>RVpipe CPU</span>&nbsp;"
+                   });
+
+    ws_info.config_ui.push({
+                      id:          "radio14d",
+                      type:        "Extra Features",
+                      u_class:     "",
+                      code_cfg:    "<div class='btn-group btn-group-toggle d-flex' data-bs-toggle='buttons' >" +
+				   "		<input type='radio' name='options' id='radio14d-true'  aria-label='more-cfg-options: true'  autocomplete='off' class='btn-check'>" +
+				   "	    <label id='label14-extra_morecfg-false' for='radio14d-true' " +
 				   "		  class='btn btn-sm w-50 btn-outline-secondary p-1 fw-bold' " +
                                    "              aria-label='User Interface set of features for WepSIM: true' " +
 				   "		  onclick=\"ws.wepsim_config_button_toggle2('extra_morecfg',false,'14');\">Off" +
 				   "	    </label>" +
-				   "		<input type='radio' name='options' id='radio14h-false' aria-label='more-cfg-options: false' autocomplete='off' class='btn-check'>" +
-				   "	    <label id='label14-extra_morecfg-true' for='radio14h-false' " +
+				   "		<input type='radio' name='options' id='radio14d-false' aria-label='more-cfg-options: false' autocomplete='off' class='btn-check'>" +
+				   "	    <label id='label14-extra_morecfg-true' for='radio14d-false' " +
 				   "		  class='btn btn-sm w-50 btn-outline-secondary p-1 fw-bold' " +
                                    "              aria-label='User Interface set of features for WepSIM: false' " +
 				   "		  onclick=\"ws.wepsim_config_button_toggle2('extra_morecfg',true,'14');\">On" +

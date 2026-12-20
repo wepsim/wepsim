@@ -2,12 +2,12 @@
   "version": {
     "upgrade": false,
     "type": "string",
-    "value": "2.5.2"
+    "value": "2.6.0"
   },
   "build": {
     "upgrade": true,
     "type": "string",
-    "value": "2.5.2.20261020A"
+    "value": "2.6.0.20260705A"
   },
   "color_data_active": {
     "upgrade": false,
