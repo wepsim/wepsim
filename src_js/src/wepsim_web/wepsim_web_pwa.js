@@ -1,6 +1,6 @@
 "use strict";
 /*
- *  Copyright 2015-2026 The WepSIM team (see docs/WEPSIM-TEAM.md)
+ *  Copyright 2015-2027 The WepSIM team (see docs/WEPSIM-TEAM.md)
  *
  *  This file is part of WepSIM.
  *
@@ -21,7 +21,7 @@
 /*
  * cache versioning
  */
-var cacheName = 'v260a_static';
+var cacheName = 'v261a_static';
 /*
  * install
  */
