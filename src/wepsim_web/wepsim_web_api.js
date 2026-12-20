@@ -19,14 +19,14 @@
  */
 
 
-     import { wait_if_uievents }     from "../sim_core/sim_core_ctrl.js";
+     import { wait_if_uievents }                from "../sim_core/sim_core_ctrl.js";
      import { refresh,
-              show_memories_values } from "../sim_core/sim_core_ui.js";
+              show_memories_values }            from "../sim_core/sim_core_ui.js";
      import { get_cfg,
               set_cfg,
               save_cfg,
-              update_cfg }           from "../sim_core/sim_cfg.js";
-     import { simcore_ga }           from "../sim_core/sim_core_ga.js";
+              update_cfg }                      from "../sim_core/sim_cfg.js";
+     import { simcore_ga }                      from "../sim_core/sim_core_ga.js";
      import { simcore_record_append_new,
               simcore_record_start,
               simcore_record_stop,
@@ -35,12 +35,12 @@
               simcore_record_playInterval,
               simcore_record_isRecording,
               simcore_record_setTimeBeforeNow,
-              simcore_record_pause } from "../sim_core/sim_core_record.js";
-     import { get_simware }          from "../sim_core/sim_adt_core.js";
-     import { saveFirmware }         from "../sim_sw/firmware.js";
-     import { simhw_active }         from "../sim_hw/sim_hw_index.js";
+              simcore_record_pause }            from "../sim_core/sim_core_record.js";
+     import { get_simware }                     from "../sim_core/sim_adt_core.js";
+     import { saveFirmware }                    from "../sim_sw/firmware.js";
+     import { simhw_active }                    from "../sim_hw/sim_hw_index.js";
      import { i18n_update_tags,
-              i18n_get }             from "../wepsim_i18n/i18n.js";
+              i18n_get }                        from "../wepsim_i18n/i18n.js";
 
      import { wsweb_dialogs }                   from "./wepsim_web_ui_dialogs.js";
      import { sim_change_workspace,
@@ -68,8 +68,8 @@
               wepsim_popover_action }           from "./wepsim_web_ui_popover.js";
 
      import { wepsim_execute_reset,
-              wepsim_execute_microinstruction,
               wepsim_execute_microinstruction_backwards,
+              wepsim_execute_microinstruction,
               wepsim_execute_instruction,
               wepsim_reset_max_turbo }         from "../wepsim_core/wepsim_execute.js";
      import { wsweb_dlg_alert,
@@ -143,8 +143,8 @@
 					  if (inputasm.is_refreshed != true) {
 					      inputasm.is_refreshed  = true ;
 					      wait_if_uievents(function() {
-	                                                          var inputasm_txt = get_inputasm() ;
-							              inputasm_txt.refresh() ;
+	                                                         var inputasm_txt = get_inputasm() ;
+							             inputasm_txt.refresh() ;
 					    	               }, 50) ;
 					  }
 	                              }
@@ -691,6 +691,10 @@
                       wsweb_change_workspace_simulator() ;
                       wepsim_tooltips_hide('[data-bs-toggle=tooltip]') ;
 		      break ;
+
+		default:
+		      console.log("ERROR: unknown action " + opt) ;
+		      break ;
 	    }
 
 	    return false;
@@ -1135,18 +1139,33 @@
 
     export var wepsim_updatediv_timer = null ;
 
-    export function wepsim_updatetime ( div_id, time_left_sec )
+    export function wepsim_updatetime_stop ( )
     {
-            $(div_id).html('<span>Close automatically after ' + time_left_sec + ' seconds.</span>') ;
+            if (null == wepsim_updatediv_timer) {
+		return ;
+            }
 
-            wepsim_updatediv_timer = setTimeout(wepsim_updatetime, 1000, div_id, (time_left_sec - 1));
+            clearTimeout(wepsim_updatediv_timer) ;
+            wepsim_updatediv_timer = null ;
     }
 
     export function wepsim_updatetime_start ( div_id, time_left_sec )
     {
-            clearTimeout(wepsim_updatediv_timer) ;
+            wepsim_updatetime_stop() ;
 
             wepsim_updatetime(div_id, time_left_sec) ;
+    }
+
+    export function wepsim_updatetime ( div_id, time_left_sec )
+    {
+            if (time_left_sec < 0) {
+                wepsim_updatetime_stop() ;
+		return ;
+	    }
+
+            $(div_id).html('<span>Close automatically after ' + time_left_sec + ' seconds.</span>') ;
+
+            wepsim_updatediv_timer = setTimeout(wepsim_updatetime, 1000, div_id, (time_left_sec - 1));
     }
 
 
@@ -1188,7 +1207,7 @@
 					        label: "<span data-langkey='Close'>Close</span>",
 					        className: 'btn-danger m-0',
 					        callback: function() {
-					   		     clearTimeout(wepsim_updatediv_timer) ;
+					   		     wepsim_updatetime_stop();
 							     wsweb_record_play();
 						          }
 					    }

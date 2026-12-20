@@ -237,8 +237,8 @@
         {
              var wscfg = {
                    /* version */
-                   "version":               { upgrade:false, type:"string",    value:"2.5.2" },
-                   "build":                 { upgrade:true,  type:"string",    value:"2.5.2.20261020A" },
+                   "version":               { upgrade:false, type:"string",    value:"2.6.0" },
+                   "build":                 { upgrade:true,  type:"string",    value:"2.6.0.20261010A" },
 
 	           /* simulation screen: SVG */
                    "color_data_active":     { upgrade:false, type:"string",    value:"#0066FF" },

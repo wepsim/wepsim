@@ -102,42 +102,73 @@
            var this_name_str = '' ;
 
 	   var o = "" +
-	           "<table class='table table-hover table-sm m-0'>" +
-	 	   "<tbody>" +
-	 	   "<tr>" +
-		   "    <td align='center' class='border border-0 border-tertiary'>" +
-		   "    <div id='via_size_" + index + "_" + this_name_str + "'>Id.: " +
-		   "    <input type='number' " +
+	           "<div class='row'>" +
+		   "<div class='col m-2'>" +
+	            "<table class='table table-hover table-sm'>" +
+	 	    "<tbody>" +
+	 	    "<tr>" +
+		    "    <td align='center' valign='middle' " +
+		    "        class='border border-0 border-tertiary pe-3'>" +
+                    "    <span class='fw-bold text-primar'>Index</span> (1): <br># bits to select <br>one cache line" +
+		    "    </td>" +
+		    "" +
+		    "    <td align='center' " +
+		    "        style='vertical-align: middle;' " +
+                    "        class='border border-2 border-tertiary'>" +
+		    "        line / via" +
+		    "        <div class='w-100 mx-auto border'></div>" +
+		    "        ..." +
+		    "        <div class='w-100 mx-auto border'></div>" +
+		    "        line / via" +
+		    "    </td>" +
+		    "" +
+		    "    <td class='border border-0 border-tertiary'>&nbsp;</td>" +
+		    "" +
+		    "    <td align='center' " +
+		    "        style='vertical-align: middle;' " +
+                    "        class='border border-2 border-tertiary'>" +
+		    "        Tag" +
+		    "        <div class='w-100 mx-auto border'></div>" +
+		    "        ..." +
+		    "        <div class='w-100 mx-auto border'></div>" +
+		    "        Tag" +
+		    "    </td>" +
+                    "</tr>" +
+		    "<tr>" +
+		    "    <td align='center' class='border border-0 border-tertiary'>&nbsp;</td>" +
+		    "" +
+		    "    <td align='center' class='border border-0 border-tertiary pt-3'>" +
+                    "    <span class='fw-bold text-primar'>Offset</span> (2): <br># bits to select one byte inside line" +
+		    "    </td>" +
+                    "</tr>" +
+                    "</tbody>" +
+                    "</table>" +
+		   "</div>" +
+		   "</div>" +
+
+	           "  <div class='row'>" +
+                   "    <label for='line_size_" + index + "_" + this_name_str + "' " +
+                   "           class='col-xs-12 col-md-4 col-form-label' " +
+                   "    ><span data-langkey='# bits to identify line'>#bits for Index (1)</span></label>" +
+                   "    <div class='col-xs-12 col-md-8'>" +
+		   "    <input class='w-auto' type='number' " +
 		   "           value='" + get_var(memory_cfg_i.cfg.via_size) + "' " +
 		   "           onchange='ws.wepsim_cm_update_cfg(" + index + ", \"via_size\", parseInt(this.value));' " +
 		   "           min='0' max='32'>" +
-		   "    </div>" +
-                   "    # bits to identify line" +
-		   "    </td>" +
-		   "" +
-		   "    <td align='center' " +
-		   "        style='vertical-align: middle;' " +
-                   "        class='border border-2 border-tertiary'>" +
-		   "        <div class='w-100 mx-auto border'></div>" +
-		   "        line / via" +
-		   "        <div class='w-100 mx-auto border'></div>" +
-		   "    </td>" +
-                   "</tr>" +
-		   "<tr>" +
-		   "    <td align='center' class='border border-0 border-tertiary'>&nbsp;</td>" +
-		   "" +
-		   "    <td align='center' class='border border-0 border-tertiary'>" +
-		   "    <div id='off_size_" + index + "_" + this_name_str + "'>Offset: " +
-		   "    <input type='number' " +
+                   "    </div>" +
+                   "  </div>" +
+
+	           "  <div class='row mb-3'>" +
+                   "    <label for='off_size_" + index + "_" + this_name_str + "' " +
+                   "           class='col-xs-12 col-md-4 col-form-label' " +
+                   "    ><span data-langkey='# bits to select byte inside line'>#bits for Offset (2)</span></label>" +
+                   "    <div class='col-xs-12 col-md-8'>" +
+		   "    <input class='w-auto' type='number' " +
 		   "           value='" + get_var(memory_cfg_i.cfg.off_size) + "' " +
 		   "           onchange='ws.wepsim_cm_update_cfg(" + index + ", \"off_size\", parseInt(this.value));' " +
 		   "           min='0' max='32'>" +
-		   "    </div>" +
-                   "    # bits to select byte inside line" +
-		   "    </td>" +
-                   "</tr>" +
-                   "</tbody>" +
-                   "</table>" ;
+                   "    </div>" +
+                   "  </div>" ;
 
 	    return o ;
         }
@@ -146,7 +177,7 @@
         {
            var this_name_str = '' ;
            var options = [
-		           { value: "unify",   description: "Unified"             },
+		           { value: "unified", description: "Unified"             },
 		           { value: "split_i", description: "Split (instruction)" },
 		           { value: "split_d", description: "Split (data)"        }
 	                 ] ;
@@ -215,56 +246,57 @@
         {
            var this_name_str = '' ;
 
-	   var o = "  <div class='row mb-3'>" +
+	   var o = "  <div class='row mb-3 align-items-center'>" +
                    "    <label for='replace_cpp_" + index + "_" + this_name_str + "' " +
                    "           class='col-xs-12 col-md-4 col-form-label'" +
-                   "    ><span data-langkey='Cache placement policy'>Cache placement policy</span></label>" +
+                   "    ><span data-langkey='Cache placement policy'>Placement policy</span></label>" +
                    "    <div class='col-xs-12 col-md-8'>" +
 		   "    <select class='form-select' " +
 		   "            id='replace_cpp_" + index + "_" + this_name_str + "' " +
-		   "            onchange='ws.wepsim_cm_update_placement(" + index + ", this.value);'" +
+		   "            onchange='ws.wepsim_cm_update_placement(" + index + ", this.value);" +
+                   "                      if (this.value == \"sa\") ws.wepsim_cm_update_cfg(" + index + ", \"set_size\", parseInt(1));'" +
 		   "            aria-label='Cache placement policy'>" +
-		   "      <option value='fa' selected>Fully associative</option>" +
+		   "      <option value='' disabled selected>-- please select an option --</option>" +
+		   "      <option value='fa'         >Fully associative</option>" +
 		   "      <option value='sa'         >Set-associative</option>" +
 		   "      <option value='dm'         >Direct-mapped</option>" +
 		   "    </select>" +
 		   "    " +
                    "<div class='accordion-group'>" +
-                   "    <div class='collapse show' id='cpp_fa'>" +
+                   "    <div class='collapse show' id='cpp_fa_" + index + "'>" +
 	           "      <table class='table table-hover table-sm table-bordered m-0'>" +
 		   "      <tbody>" +
 		   "      <tr>" +
-		   "          <td align='center' class='border border-dark w-50'>tag</td>" +
-		   "          <td align='center' class='border border-dark w-50'>offset</td>" +
+		   "          <td align='center' class='border border-dark' style='width:65%;'>Tag</td>" +
+		   "          <td align='center' class='border border-dark' style='width:35%;'>Offset (2)</td>" +
 		   "      </tr>" +
 		   "      </tbody>" +
 		   "      </table>" +
                    "    </div>" +
-                   "    <div class='collapse' id='cpp_sa'>" +
+                   "    <div class='collapse' id='cpp_sa_" + index + "'>" +
 	           "      <table class='table table-hover table-sm table-bordered m-0'>" +
 		   "      <tbody>" +
 		   "      <tr>" +
-		   "          <td align='center' class='border border-dark w-25'>tag</td>" +
-		   "          <td align='center' class='border border-dark w-25'><strong>set</strong></td>" +
-		   "          <td align='center' class='border border-dark w-50'>offset</td>" +
-		   "      </tr>" +
-		   "      <tr>" +
-		   "          <td align='center' colspan='3'>" +
-                   "          <input type='range' class='form-range pt-1' min='0' max='5' id='cmcfg_range' " +
-                   "             onchange='ws.wepsim_cm_update_cfg(" + index + ", \"set_size\", parseInt(this.value)); var e = document.getElementById(\"rng_cmcfg\"); e.textContent = this.value;'>" +
-                   "          <label for='cmcfg_range' class='form-label my-0 pt-2 pb-0'><span id='rng_cmcfg'>#</span> bits for set in cache &nbsp;(0: full-assoc., max:direct)</label>" +
-		   "          </td>" +
+		   "          <td align='center' class='border border-dark' style='width:42%;'>Tag</td>" +
+		   "          <td align='center' class='border border-dark' style='width:28%; background-color:lightgray;'><strong>Set</strong></td>" +
+		   "          <td align='center' class='border border-dark' style='width:30%;'>Offset (2)</td>" +
 		   "      </tr>" +
 		   "      </tbody>" +
 		   "      </table>" +
+		   "      <div class='text-center'>" +
+                   "          <input type='range' class='form-range pt-3 w-100' min='0' max='5' id='cmcfg_range' " +
+                   "                 onchange='ws.wepsim_cm_update_cfg(" + index + ", \"set_size\", parseInt(this.value)); var e = document.getElementById(\"rng_cmcfg\"); e.textContent = this.value;'>" +
+		   "          <br>" +
+                   "          <label for='cmcfg_range' class='form-label my-0 pt-1 pb-0'><span class='fw-bold text-primary' id='rng_cmcfg'>1</span> bits for set in cache <br>(0: full-assoc., max:direct)</label>" +
+		   "      </div>" +
                    "    </div>" +
-                   "    <div class='collapse' id='cpp_dm'>" +
+                   "    <div class='collapse' id='cpp_dm_" + index + "'>" +
 	           "      <table class='table table-hover table-sm table-bordered m-0'>" +
 		   "      <tbody>" +
 		   "      <tr>" +
-		   "          <td align='center' class='border border-dark w-25'>tag</td>" +
-		   "          <td align='center' class='border border-dark w-25'>index</td>" +
-		   "          <td align='center' class='border border-dark w-50'>offset</td>" +
+		   "          <td align='center' class='border border-dark' style='width:40%;'>Tag</td>" +
+		   "          <td align='center' class='border border-dark' style='width:30%;'>Index (1)</td>" +
+		   "          <td align='center' class='border border-dark' style='width:30%;'>Offset (2)</td>" +
 		   "      </tr>" +
 		   "      </tbody>" +
 		   "      </table>" +
@@ -331,12 +363,7 @@
 		  "</div>" +
 		  "</div>" +
 		  "" +
-	          "<div class='row ms-1'>" +
-		  "<div class='col m-2'>" +
-                  wepsim_show_cm_level_cfg_bits(memory_cfg, index) +
-		  "</div>" +
-		  "</div>" +
-		  "" +
+                  wepsim_show_cm_level_cfg_bits      (memory_cfg, index) +
                   wepsim_show_cm_level_cfg_placepol  (memory_cfg, index) +
                   wepsim_show_cm_level_cfg_replacepol(memory_cfg, index) +
                   wepsim_show_cm_level_cfg_splitunify(memory_cfg, index) +
@@ -395,7 +422,7 @@
               }
 
               // update cm_cfg and cm
-              curr_cfg[cache_id] = cache_memory_init(cache_id, 12, 5, 6, "fifo", "unified", 1, -1) ;
+              curr_cfg[cache_id] = cache_memory_init(cache_id, 5, 4, 0, "fifo", "unified", 1, -1) ;
 	       curr_cm[cache_id] = cache_memory_init_eltofromcfg(curr_cfg[cache_id].cfg) ;
               cache_memory_init_eltonextcache(curr_cm, curr_cfg[cache_id], curr_cm[cache_id]) ;
 
@@ -451,10 +478,7 @@
               if (0 == curr_cfg.length) {
                   return ;
               }
-              if ( (('via_size' == field) || ('set_size' == field)) &&
-                   (get_var(curr_cfg[index].cfg.set_size) > get_var(curr_cfg[index].cfg.via_size)) ) {
-                    return ;
-              }
+
               if ('via_size' == field) {
                   document.getElementById("cmcfg_range").max = value ;
               }
@@ -485,39 +509,35 @@
 
         export function wepsim_cm_update_placement ( index, value )
         {
-              $("#cpp_fa").hide();
-              $("#cpp_sa").hide();
-              $("#cpp_dm").hide();
+              $("#cpp_fa_" + index).hide();
+              $("#cpp_sa_" + index).hide();
+              $("#cpp_dm_" + index).hide();
 
 	      // Fully associative
               if ('fa' == value)
               {
                   wepsim_cm_update_cfg(index, "set_size", 0) ;
-                  $("#cpp_fa").show();
+                  $("#cpp_fa_" + index).show();
               }
 
 	      // Set-associative
-              if ('sa' == value)
+         else if ('sa' == value)
               {
                   var curr_cfg = simhw_internalState('CM_cfg') ;
-                  var curr_sz  = parseInt(get_var(curr_cfg[index].cfg.via_size)) ;
+                  var curr_sz = (typeof curr_cfg !== "undefined") && (curr_cfg?.[index] !== undefined) ? parseInt(get_var(curr_cfg[index].cfg.set_size)) : 0;
+
                   wepsim_cm_update_cfg(index, "set_size", curr_sz) ;
-                  $("#cpp_sa").show();
+                  $("#cpp_sa_" + index).show();
               }
 
 	      // Direct-mapped
-              if ('dm' == value)
+	 else if ('dm' == value)
               {
                   var curr_cfg = simhw_internalState('CM_cfg') ;
-                  var curr_sz  = 0 ;
-                  if ( (typeof curr_cfg != "undefined") &&
-                       (typeof curr_cfg[index] != "undefined") )
-                  {
-                      curr_sz  = parseInt(get_var(curr_cfg[index].cfg.via_size)) ;
-                  }
+                  var curr_sz = (typeof curr_cfg !== "undefined") && (curr_cfg?.[index] !== undefined) ? parseInt(get_var(curr_cfg[index].cfg.via_size)) : 0;
 
                   wepsim_cm_update_cfg(index, "set_size", curr_sz) ;
-                  $("#cpp_dm").show();
+                  $("#cpp_dm_" + index).show();
               }
         }
 

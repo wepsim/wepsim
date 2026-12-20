@@ -44,7 +44,7 @@
   ```
 
 
-## Checkpoint
+## Checkpoint 
 
 ### Building a checkpoint file
 

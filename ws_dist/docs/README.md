@@ -5,7 +5,7 @@
 [![Maintainability](https://qlty.sh/gh/acaldero/projects/wepsim/maintainability.svg)](https://qlty.sh/gh/acaldero/projects/wepsim)
 [![DeepSource](https://app.deepsource.com/gh/acaldero/wepsim.svg/?label=resolved+issues&show_trend=false&token=Re_wpCMdTb3y7nP4XtfWeKIY)](https://app.deepsource.com/gh/acaldero/wepsim/)
 [![License: LGPL v3](https://img.shields.io/badge/License-LGPL%20v3-blue.svg)](https://www.gnu.org/licenses/lgpl-3.0)
-[![Release](https://img.shields.io/badge/Stable-2.5.2-green.svg)](https://github.com/wepsim/wepsim/releases/tag/v2.5.2)
+[![Release](https://img.shields.io/badge/Stable-2.6.0-green.svg)](https://github.com/wepsim/wepsim/releases/tag/v2.6.0)
 
 <html>
 	<ul>
@@ -60,9 +60,9 @@
     ```
   * Get WepSIM by executing:
     ```bash
-    wget https://github.com/wepsim/wepsim/releases/download/v2.5.2/wepsim-2.5.2.zip
-    unzip wepsim-2.5.2.zip
-    cd wepsim-2.5.2
+    wget https://github.com/wepsim/wepsim/releases/download/v2.6.0/wepsim-2.6.0.zip
+    unzip wepsim-2.6.0.zip
+    cd wepsim-2.6.0
     npm install
     ``` 
   * Execute wepsim.sh with the help flag in order to show the available command switches:
@@ -408,12 +408,12 @@ For example, the following link loads the RISC-V assembly code for the factorial
   !echo "(1/4) Installing pre-requisites..."
   !npm install  terser jq jshint yargs clear inquirer >& /dev/null
   !echo "(2/4) Downloading WepSIM..."
-  !wget https://github.com/wepsim/wepsim/releases/download/v2.5.2/wepsim-2.5.2.zip >& /dev/null
-  !unzip -o wepsim-2.5.2.zip  >& /dev/null
-  !rm -fr   wepsim-2.5.2.zip
+  !wget https://github.com/wepsim/wepsim/releases/download/v2.6.0/wepsim-2.6.0.zip >& /dev/null
+  !unzip -o wepsim-2.6.0.zip  >& /dev/null
+  !rm -fr   wepsim-2.6.0.zip
   !echo "(3/4) Executing WepSIM..."
-  !./wepsim-2.5.2/wepsim.sh -a stepbystep -m ep -f ./wepsim-2.5.2/repo/microcode/mips/ep_sig1_base.mc -s ./wepsim-2.5.2/repo/assembly/mips/s1e1.asm > ./result.csv
-  !rm -fr   wepsim-2.5.2
+  !./wepsim-2.6.0/wepsim.sh -a stepbystep -m ep -f ./wepsim-2.6.0/repo/microcode/mips/ep_sig1_base.mc -s ./wepsim-2.6.0/repo/assembly/mips/s1e1.asm > ./result.csv
+  !rm -fr   wepsim-2.6.0
   !echo "(4/4) Showing execution trace as table..."
 
   import pandas as pd

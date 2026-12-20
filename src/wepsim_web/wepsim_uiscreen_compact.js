@@ -19,8 +19,9 @@
  */
 
 
-        import { ws_uielto, register_uielto } from "./wepsim_uielto.js";
-        import { wepsim_quickcfg_init } from "./wepsim_web_ui_quickcfg.js";
+        import { ws_uielto,
+		 register_uielto }         from "./wepsim_uielto.js";
+        import { wepsim_quickcfg_init }    from "./wepsim_web_ui_quickcfg.js";
 
 
         /*
@@ -59,7 +60,7 @@
 	      render_populate ( )
 	      {
 	        var o1 = '<div id="carousel-8" class="carousel carousel-fade"' +
-                         '     data-bs-interval="0" data-bs-touch="false" data-bs-keyboard="false" data-bs-animation="false">' +
+                         '     data-bs-interval="0" data-bs-keyboard="false" data-bs-touch="false" data-bs-animation="false">' +
 			 ' <div class="carousel-inner">' +
 			 ' <div class="carousel-item active p-1" id="ws_simulator">' +
 			 '' +
