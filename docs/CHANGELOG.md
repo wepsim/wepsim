@@ -1,6 +1,10 @@
 
 # Changelog
 
+## 2.6.0 -> 2.6.1:
+* Main improvements:
+  * Minor bugfixes
+
 ## 2.5.0 -> 2.6.0:
 * Main improvements:
   * New rvpipe processor: RISC-V with 5-stage pipeline (beta)
