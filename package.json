@@ -40,7 +40,7 @@
     "inquirer-command-prompt": "^0.1.0",
     "jshint": "^0.5.9",
     "mini-css-extract-plugin": "^2.10.2",
-    "minify": "^15.3.1",
+    "minify": "^14.0.0",
     "rollup": "^4.62.4",
     "terser": "^5.50.0",
     "terser-webpack-plugin": "^5.6.1",
