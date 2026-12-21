@@ -96,21 +96,21 @@ export function cache_memory_select_victim(memory, set) {
     var tag_victim = 0;
     if (get_var(memory.cfg.replace_pol) == "lfu") {
         tag_victim = keys[0];
-        var tag_naccess = memory.sets[parts.set].tags[tag_victim].n_access;
+        var tag_naccess = memory.sets[set].tags[tag_victim].n_access;
         for (var i = 1; i < keys.length; i++) {
-            if (tag_naccess > memory.sets[parts.set].tags[keys[i]].n_access) {
+            if (tag_naccess > memory.sets[set].tags[keys[i]].n_access) {
                 tag_victim = keys[i];
-                tag_naccess = memory.sets[parts.set].tags[tag_victim].n_access;
+                tag_naccess = memory.sets[set].tags[tag_victim].n_access;
             }
         }
     }
     else if (get_var(memory.cfg.replace_pol) == "fifo") {
         tag_victim = keys[0];
-        var tag_stamp = memory.sets[parts.set].tags[tag_victim].timestamp;
+        var tag_stamp = memory.sets[set].tags[tag_victim].timestamp;
         for (var i = 1; i < keys.length; i++) {
-            if (tag_stamp > memory.sets[parts.set].tags[keys[i]].timestamp) {
+            if (tag_stamp > memory.sets[set].tags[keys[i]].timestamp) {
                 tag_victim = keys[i];
-                tag_stamp = memory.sets[parts.set].tags[tag_victim].timestamp;
+                tag_stamp = memory.sets[set].tags[tag_victim].timestamp;
             }
         }
     }
@@ -289,10 +289,12 @@ export function cache_memory_access(memory, address, r_w, clock_timestamp) {
         return true;
     }
     // tag is not loaded in set... make room first?
-    if (typeof memory.sets[parts.set].number_tags > 3) {
+    var vps = Math.pow(2, get_var(memory.cfg.vps_size)); // vps = 2^(bits for vias in a set)
+    if (memory.sets[parts.set].number_tags >= vps) {
         var tag_victim = cache_memory_select_victim(memory, parts.set);
         memory.sets[parts.set].tags[tag_victim].valid = 0;
         memory.sets[parts.set].number_tags--;
+        delete memory.sets[parts.set].tags[tag_victim];
     }
     // load tag in set, update stats and return miss (false)
     memory.sets[parts.set].tags[parts.tag] = { n_access: 0, valid: 1, dirty: 0 };
