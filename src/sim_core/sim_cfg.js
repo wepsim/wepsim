@@ -1,5 +1,5 @@
 /*
- *  Copyright 2015-2026 The WepSIM team (see docs/WEPSIM-TEAM.md)
+ *  Copyright 2015-2027 The WepSIM team (see docs/WEPSIM-TEAM.md)
  *
  *  This file is part of WepSIM.
  *
@@ -237,8 +237,8 @@
         {
              var wscfg = {
                    /* version */
-                   "version":               { upgrade:false, type:"string",    value:"2.6.0" },
-                   "build":                 { upgrade:true,  type:"string",    value:"2.6.0.20261010A" },
+                   "version":               { upgrade:false, type:"string",    value:"2.6.1" },
+                   "build":                 { upgrade:true,  type:"string",    value:"2.6.1.20261010A" },
 
 	           /* simulation screen: SVG */
                    "color_data_active":     { upgrade:false, type:"string",    value:"#0066FF" },

@@ -2,7 +2,7 @@
 
 
 #*
-#*  Copyright 2015-2026 The WepSIM team (see docs/WEPSIM-TEAM.md)
+#*  Copyright 2015-2027 The WepSIM team (see docs/WEPSIM-TEAM.md)
 #*
 #*  This file is part of WepSIM.
 #*
@@ -621,7 +621,7 @@ def print_content(L_D, C_N):
 
     # + print header
     f.write("/*\n") ;
-    f.write(" *  Copyright 2015-2026 The WepSIM team (see docs/WEPSIM-TEAM.md)\n") ;
+    f.write(" *  Copyright 2015-2027 The WepSIM team (see docs/WEPSIM-TEAM.md)\n") ;
     f.write(" *\n") ;
     f.write(" *  This file is part of WepSIM.\n") ;
     f.write(" *\n") ;
