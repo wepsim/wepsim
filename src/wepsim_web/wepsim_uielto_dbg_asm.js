@@ -99,9 +99,10 @@
                     wepsim_quickcfg_init('popover2') ;
 
 		    var target = $("#asm_table");
-		    $("#asm_debugger_container").scroll(function() {
-		       target.prop("scrollTop", this.scrollTop).prop("scrollLeft", this.scrollLeft);
-		    });
+		    $("#asm_debugger_container").on("scroll", 
+			                            function() {
+		                                       target.prop("scrollTop", this.scrollTop).prop("scrollLeft", this.scrollLeft);
+		                                    });
 	      }
         }
 
