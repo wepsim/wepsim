@@ -1328,13 +1328,13 @@
 						               'ws.wsweb_scroll_to("' + container_id + '", ' + div_pos + ');\n') ;
 				};
 
-            container_obj.scroll(function() {
+            container_obj.on("scroll",
+		             function() {
+				if (wsweb_scroll_timer !== null) {
+				    clearTimeout(wsweb_scroll_timer) ;
+				}
 
-				    if (wsweb_scroll_timer !== null) {
-					clearTimeout(wsweb_scroll_timer) ;
-				    }
-
-				    wsweb_scroll_timer = setTimeout(add_scroll_to, 100);
-				 });
+				wsweb_scroll_timer = setTimeout(add_scroll_to, 100);
+			     });
     }
 

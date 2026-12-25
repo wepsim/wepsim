@@ -4,6 +4,9 @@
 ## 2.6.0 -> 2.6.1:
 * Main improvements:
   * Minor bugfixes
+* Main external dependencies updated:
+  * Bump fontawesome from 7.2.0  to 7.3.1
+  * Bump jquery      from 3.7.1  to 4.1.0
 
 ## 2.5.0 -> 2.6.0:
 * Main improvements:

@@ -36,7 +36,7 @@ mkdir -p  ./external
 touch     ./external/index.html
 
 echo " * jquery.min.js"
-wget  --backups=0  -q  -O ./external/jquery.min.js                  https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js
+wget  --backups=0  -q  -O ./external/jquery.min.js                  https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js
 echo " * popper.min.js"
 wget  --backups=0  -q  -O ./external/popper.min.js                  https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js
 echo " * async.min.js"
@@ -127,42 +127,42 @@ mv /tmp/$$.css external/dropify/dropify.min.css
 
 
 # external (7/12)...
-wget  --backups=0  -q  -O /tmp/fontawesome.zip        https://github.com/FortAwesome/Font-Awesome/releases/download/7.2.0/fontawesome-free-7.2.0-web.zip
+wget  --backups=0  -q  -O /tmp/fontawesome.zip        https://github.com/FortAwesome/Font-Awesome/releases/download/7.3.1/fontawesome-free-7.3.1-web.zip
 unzip  -d /tmp/    -qao   /tmp/fontawesome.zip
 
 echo " * fontawesome..."
 mkdir -p  ./external/fontawesome
 touch     ./external/fontawesome/index.html
-mv /tmp/fontawesome-free-7.2.0-web/LICENSE.txt        ./external/fontawesome/LICENSE.txt
+mv /tmp/fontawesome-free-7.3.1-web/LICENSE.txt        ./external/fontawesome/LICENSE.txt
 
 mkdir -p  ./external/fontawesome/css
 touch     ./external/fontawesome/css/index.html
 
-mv /tmp/fontawesome-free-7.2.0-web/css/fontawesome.min.css            ./external/fontawesome/css/fontawesome.min.css
-mv /tmp/fontawesome-free-7.2.0-web/css/all.min.css                    ./external/fontawesome/css/all.min.css
-mv /tmp/fontawesome-free-7.2.0-web/css/regular.min.css                ./external/fontawesome/css/regular.min.css
-mv /tmp/fontawesome-free-7.2.0-web/css/solid.min.css                  ./external/fontawesome/css/solid.min.css
-mv /tmp/fontawesome-free-7.2.0-web/css/brands.min.css                 ./external/fontawesome/css/brands.min.css
-mv /tmp/fontawesome-free-7.2.0-web/css/svg-with-js.min.css            ./external/fontawesome/css/svg-with-js.min.css
+mv /tmp/fontawesome-free-7.3.1-web/css/fontawesome.min.css            ./external/fontawesome/css/fontawesome.min.css
+mv /tmp/fontawesome-free-7.3.1-web/css/all.min.css                    ./external/fontawesome/css/all.min.css
+mv /tmp/fontawesome-free-7.3.1-web/css/regular.min.css                ./external/fontawesome/css/regular.min.css
+mv /tmp/fontawesome-free-7.3.1-web/css/solid.min.css                  ./external/fontawesome/css/solid.min.css
+mv /tmp/fontawesome-free-7.3.1-web/css/brands.min.css                 ./external/fontawesome/css/brands.min.css
+mv /tmp/fontawesome-free-7.3.1-web/css/svg-with-js.min.css            ./external/fontawesome/css/svg-with-js.min.css
 
 mkdir -p  ./external/fontawesome/webfonts
 touch     ./external/fontawesome/webfonts/index.html
 
-mv /tmp/fontawesome-free-7.2.0-web/webfonts/fa-regular-400.woff2      ./external/fontawesome/webfonts/fa-regular-400.woff2
-mv /tmp/fontawesome-free-7.2.0-web/webfonts/fa-brands-400.woff2       ./external/fontawesome/webfonts/fa-brands-400.woff2
-mv /tmp/fontawesome-free-7.2.0-web/webfonts/fa-solid-900.woff2        ./external/fontawesome/webfonts/fa-solid-900.woff2
+mv /tmp/fontawesome-free-7.3.1-web/webfonts/fa-regular-400.woff2      ./external/fontawesome/webfonts/fa-regular-400.woff2
+mv /tmp/fontawesome-free-7.3.1-web/webfonts/fa-brands-400.woff2       ./external/fontawesome/webfonts/fa-brands-400.woff2
+mv /tmp/fontawesome-free-7.3.1-web/webfonts/fa-solid-900.woff2        ./external/fontawesome/webfonts/fa-solid-900.woff2
 
 mkdir -p  ./external/fontawesome/js
 touch     ./external/fontawesome/js/index.html
 
-mv /tmp/fontawesome-free-7.2.0-web/js/all.min.js                      ./external/fontawesome/js/all.min.js
-mv /tmp/fontawesome-free-7.2.0-web/js/solid.min.js                    ./external/fontawesome/js/solid.min.js
-mv /tmp/fontawesome-free-7.2.0-web/js/regular.min.js                  ./external/fontawesome/js/regular.min.js
-mv /tmp/fontawesome-free-7.2.0-web/js/brands.min.js                   ./external/fontawesome/js/brands.min.js
-mv /tmp/fontawesome-free-7.2.0-web/js/conflict-detection.min.js       ./external/fontawesome/js/conflict-detection.min.js
-mv /tmp/fontawesome-free-7.2.0-web/js/fontawesome.min.js              ./external/fontawesome/js/fontawesome.min.js
+mv /tmp/fontawesome-free-7.3.1-web/js/all.min.js                      ./external/fontawesome/js/all.min.js
+mv /tmp/fontawesome-free-7.3.1-web/js/solid.min.js                    ./external/fontawesome/js/solid.min.js
+mv /tmp/fontawesome-free-7.3.1-web/js/regular.min.js                  ./external/fontawesome/js/regular.min.js
+mv /tmp/fontawesome-free-7.3.1-web/js/brands.min.js                   ./external/fontawesome/js/brands.min.js
+mv /tmp/fontawesome-free-7.3.1-web/js/conflict-detection.min.js       ./external/fontawesome/js/conflict-detection.min.js
+mv /tmp/fontawesome-free-7.3.1-web/js/fontawesome.min.js              ./external/fontawesome/js/fontawesome.min.js
 
-rm -fr /tmp/fontawesome-free-7.2.0-web
+rm -fr /tmp/fontawesome-free-7.3.1-web
 
 
 # external (8/12)...
