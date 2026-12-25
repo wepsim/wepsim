@@ -4,6 +4,8 @@
 ## 2.6.0 -> 2.6.1:
 * Main improvements:
   * Minor bugfixes
+* Main external dependencies updated:
+  * Bump fontawesome from 7.2.0  to 7.3.1
 
 ## 2.5.0 -> 2.6.0:
 * Main improvements:
