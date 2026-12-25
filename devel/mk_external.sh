@@ -36,7 +36,7 @@ mkdir -p  ./external
 touch     ./external/index.html
 
 echo " * jquery.min.js"
-wget  --backups=0  -q  -O ./external/jquery.min.js                  https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js
+wget  --backups=0  -q  -O ./external/jquery.min.js                  https://cdnjs.cloudflare.com/ajax/libs/jquery/3.8.0/jquery.min.js
 echo " * popper.min.js"
 wget  --backups=0  -q  -O ./external/popper.min.js                  https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js
 echo " * async.min.js"
